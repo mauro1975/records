@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Export (Exact Match)</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #e5e5e5;
+        }
+
+        .export-canvas {
+            width: 1080px;
+            height: 1080px;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Container allowing us to scale the exact sidebar logo up */
+        .scaler {
+            transform: scale(10); /* Scale up by 10x */
+            transform-origin: center center;
+        }
+
+        /* 
+           PASTED EXACT CSS FROM SIDEBAR 
+           Note: I removed the .logo-container width constraint to let it flow naturally in the scaler
+        */
+
+        .logo-container {
+             position: relative;
+             /* width: 300px;  REMOVED to prevent clipping in export mode if needed, but keeping logic */
+             width: auto;
+             height: 60px; 
+             display: flex;
+             align-items: center;
+             /* padding to ensure no cut off shadows */
+             padding: 10px; 
+         }
+
+         /* SVG Star Container */
+         /* SVG Star Container */
+         .star-svg {
+             position: absolute;
+             top: 50%;
+             transform: translateY(-50%);
+             left: 0;
+             width: 40px; /* Even smaller star */
+             height: 40px;
+             z-index: 1; /* Below text */
+         }
+         
+         /* Text container */
+         .text-container {
+             position: relative;
+             margin-left: 20px; /* Starts at center of star */
+             z-index: 2; /* On top of star */
+             font-family: 'Arial Black', sans-serif;
+             line-height: 0.9;
+             display: flex;
+             flex-direction: column;
+             pointer-events: none;
+         }
+
+         /* Resetting logic to be EXACTLY like Sidebar */ 
+         .logo-wrapper {
+             position: relative;
+             display: flex;
+             align-items: center;
+         }
+
+         .star-svg-exact {
+             position: absolute;
+             top: 50%;
+             transform: translateY(-50%);
+             left: 0;
+             width: 40px; 
+             height: 40px;
+             z-index: 1; 
+         }
+
+         .text-container-exact {
+             position: relative;
+             margin-left: 20px; /* Exact match to sidebar */
+             z-index: 2; 
+             font-family: 'Arial Black', sans-serif;
+             line-height: 0.9;
+             display: flex;
+             flex-direction: column;
+         }
+
+         .text-line1 {
+             font-size: 1.5rem;
+             letter-spacing: -1px;
+             color: black;
+             text-shadow: 
+                -3px -3px 0 #fff,  
+                 3px -3px 0 #fff,
+                -3px  3px 0 #fff,
+                 3px  3px 0 #fff,
+                -3px  0   0 #fff,
+                 3px  0   0 #fff,
+                 0   -3px 0 #fff,
+                 0    3px 0 #fff;
+         }
+         
+         .text-line2 {
+             font-size: 0.7rem;
+             letter-spacing: 2px;
+             color: black;
+             margin-left: 5px; 
+             text-shadow: 
+                -3px -3px 0 #fff,  
+                 3px -3px 0 #fff,
+                -3px  3px 0 #fff,
+                 3px  3px 0 #fff,
+                -3px  0   0 #fff,
+                 3px  0   0 #fff,
+                 0   -3px 0 #fff,
+                 0    3px 0 #fff;
+         }
+    </style>
+</head>
+<body>
+
+    <div class="export-canvas">
+        <div class="scaler">
+            <!-- Exact structure from Sidebar -->
+            <div class="logo-wrapper">
+                <svg class="star-svg-exact" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                    <path d="M50 0 L61 35 L98 35 L68 57 L79 91 L50 70 L21 91 L32 57 L2 35 L39 35 Z" 
+                          fill="white" 
+                          stroke="black" 
+                          stroke-width="3" 
+                          stroke-linejoin="round"/>
+                </svg>
+                
+                <div class="text-container-exact">
+                    <div class="text-line1">BLACKSTAR</div>
+                    <div class="text-line2">RECORDS</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>
